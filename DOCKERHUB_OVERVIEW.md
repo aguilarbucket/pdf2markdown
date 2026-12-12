@@ -22,8 +22,27 @@ Los PDF escaneados sin capa de texto requieren OCR previo. La extracción de tab
 | `1.0.1` | Versión estable validada sobre Debian, recomendada para instalaciones reproducibles. |
 | `latest` | Apunta a la versión estable actual. |
 | `1.0.0` | Versión anterior, conservada para reversión. |
+| `beta-alpine` | Candidata separada sobre Alpine 3.25, disponible para pruebas en `linux/amd64`. |
 
 Para detenerlo usa `docker stop pdf2markdown`. Para actualizarlo, descarga la versión elegida, elimina el contenedor detenido con `docker rm pdf2markdown` y vuelve a ejecutar el comando de inicio con esa etiqueta. La aplicación no conserva una biblioteca de documentos en el contenedor.
+
+## Probar Alpine junto a la estable
+
+```bash
+docker pull alejandroromeroa/pdf2markdown:beta-alpine
+docker run --rm --name pdf2markdown-beta -p 127.0.0.1:8503:8502 alejandroromeroa/pdf2markdown:beta-alpine
+```
+
+Abre [http://localhost:8503](http://localhost:8503). El puerto distinto permite probar la beta y la estable en el mismo host.
+
+### Resultados de seguridad por imagen
+
+| Imagen auditada · `linux/amd64` | Críticas | Altas | Medias | Bajas | Total bruto |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `1.0.1` · Debian 13 | 0 | 1 | 1 | 27 | 29 |
+| `beta-alpine` · Alpine 3.25 | 0 | 0 | 0 | 0 | 0 |
+
+En Debian, la única alta se asocia a un módulo Perl que se comprobó ausente, y la media corresponde a un aviso disputado de GNU tar. La beta usa BusyBox y carece de los paquetes `perl-base` y GNU tar. Estos resultados de Scout corresponden a los digests auditados el 11 de diciembre de 2026. [Comparación completa y evidencia](https://github.com/aguilarbucket/pdf2markdown/blob/maintenance/pdf2markdown-beta-alpine/docs/scout-audit/2026-12-11-alpine.md).
 
 ## Seguridad y código fuente
 
