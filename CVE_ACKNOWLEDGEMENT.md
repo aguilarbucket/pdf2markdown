@@ -1,5 +1,7 @@
 # CVE Acknowledgement and Security Disclaimer
 
+> Historical record from June 2026. See the [December Docker Scout audit](docs/scout-audit/2026-12-11.md) for the current findings and maintenance changes.
+
 Project: `pdf2markdown`  
 Image reviewed: `alejandroromeroa/pdf2markdown:latest`  
 Review date: 2026-06-17  

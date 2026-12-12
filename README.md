@@ -49,7 +49,7 @@ docker pull alejandroromeroa/pdf2markdown:latest
 Ejecuta el contenedor:
 
 ```bash
-docker run -d --name pdf2markdown -p 8502:8502 alejandroromeroa/pdf2markdown:latest
+docker run -d --name pdf2markdown -p 127.0.0.1:8502:8502 alejandroromeroa/pdf2markdown:latest
 ```
 
 Luego abre:
@@ -64,7 +64,7 @@ Si prefieres construirla en tu equipo, usa estos comandos:
 
 ```bash
 docker build -t pdf2markdown .
-docker run -d --name pdf2markdown -p 8502:8502 pdf2markdown
+docker run -d --name pdf2markdown -p 127.0.0.1:8502:8502 pdf2markdown
 ```
 
 ## Cómo usar la aplicación
@@ -96,3 +96,12 @@ Requisitos y notas importantes:
 - El puerto de la aplicación es `8502`.
 - La conversión puede tardar más o menos según el tamaño del PDF.
 - Si el PDF contiene imágenes o tablas complejas, el resultado puede variar según el contenido original.
+- El ejemplo Docker limita el acceso al host local. Si necesitas acceso remoto, protege el servicio con HTTPS, autenticación y límites de recursos.
+
+## Revisar la seguridad de la imagen
+
+Consulta la última [auditoría de Docker Scout](docs/scout-audit/2026-12-11.md). Para reproducir un escaneo, sustituye `DIGEST` por el SHA-256 del índice o del manifiesto de la imagen publicada.
+
+```bash
+docker scout cves --platform linux/amd64 registry://alejandroromeroa/pdf2markdown@sha256:DIGEST
+```
