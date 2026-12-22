@@ -40,6 +40,8 @@ If you prefer Docker, you can either pull a published image from Docker Hub or b
 
 ### Use the Docker Hub image
 
+`latest` runs Alpine 3.25.1 and Python 3.14.11 on `linux/amd64`. To pin this maintenance release, use `alpine-3.25.1-20261222`.
+
 Pull the image:
 
 ```bash
@@ -63,7 +65,7 @@ http://localhost:8502
 If you prefer to build it on your machine, use:
 
 ```bash
-docker build -t pdf2markdown .
+docker build --platform linux/amd64 -t pdf2markdown .
 docker run -d --name pdf2markdown -p 127.0.0.1:8502:8502 pdf2markdown
 ```
 
@@ -100,8 +102,10 @@ Requirements and notes:
 
 ## Check image security
 
-See the latest [Docker Scout audit (Spanish)](docs/scout-audit/2026-12-11.md). To repeat a scan, replace `DIGEST` with the SHA-256 of the published image index or manifest.
+The image runs the application with UID/GID `10001:10001`. This release applied seven Alpine 3.25 package updates, including BusyBox `1.38.0-r13`, APK Tools `3.0.14-r0`, and SQLite `3.54.1-r1`. Docker Scout reported **0 critical, 0 high, 1 medium, and 0 low findings**. The remaining finding is `CVE-2026-137940` in Pillow `13.0.0`. All four conversion tests passed, and the main page and health endpoint returned HTTP 200. [December 22 audit (Spanish)](docs/scout-audit/2026-12-22.md) · [Pillow advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)
+
+To repeat the scan against the published artifact:
 
 ```bash
-docker scout cves --platform linux/amd64 registry://alejandroromeroa/pdf2markdown@sha256:DIGEST
+docker scout cves --platform linux/amd64 registry://alejandroromeroa/pdf2markdown@sha256:c1da9fc2f67e0c1c59acc72c458374412320fb4e9050ab6c03504fada736c05c
 ```
